@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    height: auto;
+    padding: 30px 0;
+}
+
+.container {
+    position: relative;
+    overflow: hidden;
+    width: 92%;
+    max-width: 430px;
+    height: auto;
+    background: var(--surface);
+    box-shadow: var(--raised);
+    border-radius: 24px;
+    padding: 20px;
+}
+
+.container .forms {
+    display: flex;
+    width: 200%;
+    align-items: flex-start;
+}
+
+.container .form {
+    width: 50%;
+    flex-shrink: 0;
+    padding: 25px;
+}
+
+.container .login {
+    margin-left: 0;
+    transition: margin-left 0.35s ease;
+}
+
+.container.active .login {
+    margin-left: -50%;
+}
+
+.container .signup {
+    opacity: 0;
+}
+
+.container.active .signup {
+    opacity: 1;
+}
+
+.form .input-field {
+    position: relative;
+    height: 46px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.input-field input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 0 42px;
+    margin: 0;
+}
+
+.input-field i {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+}
+
+.input-field i.showHidePw {
+    left: auto;
+    right: 10px;
+    cursor: pointer;
+}
+
+.checkbox-text {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.checkbox-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox-content input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    box-shadow: none;
+    accent-color: #6c63ff;
+}
+
+.login-signup {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.social-btn {
+    flex: 1;
+}
+
+.switcher {
+    display: flex;
+    padding: 5px;
+    border-radius: 30px;
+    background: #e0e5ec;
+    box-shadow: inset 4px 4px 8px #a3b1c6,
+                inset -4px -4px 8px #ffffff;
+}
+
+.switcher button {
+    width: 50%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background: transparent;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.switcher button:first-child {
+    /* background: #6c63ff; */
+    color: white;
+}
+
+
+.social-buttons{
+    display: flex;
+
+}
+
+#emailError {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+}
+
+#phoneError {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+}
+
+#confirmError {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+}
+
+#termsError {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+}
+
+
+#successMessage {
+    color: #22c55e;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 15px;
+}
