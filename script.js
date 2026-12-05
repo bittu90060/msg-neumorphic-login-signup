@@ -20,6 +20,8 @@ const phoneError = document.getElementById("phoneError");
 const confirmError = document.getElementById("confirmError");
 const termsError = document.getElementById("termsError");
 
+const forms = document.querySelector(".forms");
+
   
 
 // Show and hide password
@@ -62,48 +64,48 @@ login.forEach((link) => {
 });
 
 // Password strength meter
-createPassword.addEventListener("input", function () {
-  const password = createPassword.value;
+function myPassword() {
+    var pass = document.getElementById("createPassword").value;
 
-  const hasUpper = /[A-Z]/.test(password);
-  const hasLower = /[a-z]/.test(password);
-  const hasNumber = /[0-9]/.test(password);
-  const hasSpecial = /[^A-Za-z0-9]/.test(password);
+    var regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{12,}$/;
 
-  let strength = 0;
-  let color = "#ccc";
-  let message = "Password strength";
+    var message;
+    var color;
+    var strength;
 
-  if (password.length === 0) {
-    strength = 0;
-  } else if (password.length < 8) {
-    strength = 1;
-    color = "#ef4444";
-    message = "Password strength: Weak";
-  } else if (
-    password.length >= 12 &&
-    hasUpper &&
-    hasLower &&
-    hasNumber &&
-    hasSpecial
-  ) {
-    strength = 3;
-    color = "#22c55e";
-    message = "Password strength: Strong";
-  } else {
-    strength = 2;
-    color = "#f59e0b";
-    message = "Password strength: Medium";
-  }
+    if (pass.length === 0) {
+        message = "Password strength";
+        color = "#ccc";
+        strength = 0;
+    }
+    else if (regex.test(pass)) {
+        message = "Strong Password";
+        color = "green";
+        strength = 3;
+    }
+    else if (pass.length >= 8) {
+        message = "Medium Password";
+        color = "orange";
+        strength = 2;
+    }
+    else {
+        message = "Weak Password";
+        color = "red";
+        strength = 1;
+    }
 
-  strengthBars.forEach((bar, index) => {
-    bar.style.backgroundColor =
-      index < strength ? color : "#ccc";
-  });
+    strengthText.textContent = message;
+    strengthText.style.color = color;
 
-  strengthText.textContent = message;
-  strengthText.style.color = color;
-});
+    for (var i = 0; i < strengthBars.length; i++) {
+        if (i < strength) {
+            strengthBars[i].style.backgroundColor = color;
+        }
+        else {
+            strengthBars[i].style.backgroundColor = "#ccc";
+        }
+    }
+}
 
 
 email.addEventListener("input", function () {
@@ -144,3 +146,32 @@ signupForm.addEventListener("submit", function (event) {
     successMessage.textContent = "Signup Successful!";
 });
 
+
+
+
+function adjustHeight() {
+    const activeForm = container.classList.contains("active")
+        ? document.querySelector(".form.signup")
+        : document.querySelector(".form.login");
+
+    forms.style.height = activeForm.offsetHeight + "px";
+}
+
+signUp.forEach(link => {
+    link.addEventListener("click", adjustHeight);
+});
+
+login.forEach(link => {
+    link.addEventListener("click", adjustHeight);
+});
+
+const observer = new ResizeObserver(adjustHeight);
+
+document.querySelectorAll(".form").forEach(form => {
+    observer.observe(form);
+});
+
+window.addEventListener("resize", adjustHeight);
+window.addEventListener("load", adjustHeight);
+
+adjustHeight();
