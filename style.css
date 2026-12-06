@@ -38,7 +38,7 @@ body {
 .container .form {
   width: 50%;
   flex-shrink: 0;
-  padding: 15px;
+  padding: 30px;
 }
 
 .container .login {
@@ -220,9 +220,7 @@ small:empty {
     padding: 20px;
 }
 
-.container .form {
-    padding: 15px;
-}
+
 
 @media (max-width: 768px) {
     .container {
