@@ -25,6 +25,7 @@ body {
   box-shadow: var(--raised);
   border-radius: 24px;
   padding: 20px;
+  margin: auto;
 }
 
 .container .forms {
@@ -211,6 +212,47 @@ small:empty {
     margin-top: 5px;
 }
 
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+}
+
+.container .form {
+    padding: 15px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    .container .form {
+        padding: 10px;
+    }
+
+    .checkbox-text {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .social-buttons {
+        gap: 10px;
+    }
+
+    .social-btn {
+        padding: 10px;
+        min-width: 0;
+    }
+}
 
 
 
